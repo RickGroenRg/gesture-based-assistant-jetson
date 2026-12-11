@@ -142,7 +142,7 @@ class JarvisGestureApp:
                             self.logger.warning(
                                 "voice intent=%s action_failed message=%s",
                                 voice_command.intent,
-                                action_result.message,
+                                action_result.message,E
                             )
 
                 if gesture_result is not None:

@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/jarvis_gesture/__init__.py
+src/jarvis_gesture/actions.py
+src/jarvis_gesture/app.py
+src/jarvis_gesture/camera.py
+src/jarvis_gesture/config.py
+src/jarvis_gesture/gestures.py
+src/jarvis_gesture/home_assistant_client.py
+src/jarvis_gesture/task_store.py
+src/jarvis_gesture/voice.py
+src/jarvis_gesture/website_lookup.py
+src/jarvis_gesture.egg-info/PKG-INFO
+src/jarvis_gesture.egg-info/SOURCES.txt
+src/jarvis_gesture.egg-info/dependency_links.txt
+src/jarvis_gesture.egg-info/requires.txt
+src/jarvis_gesture.egg-info/top_level.txt

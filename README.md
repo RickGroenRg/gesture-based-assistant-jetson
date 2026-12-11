@@ -111,16 +111,33 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-2. Install Python dependencies:
+2. Install the runtime profile and features you need. The default convenience file installs desktop OpenCV plus MediaPipe gesture recognition:
 
 ```bash
 pip install -r requirements.txt
-pip install -e .
 ```
+
+For a headless target such as a Jetson service, choose headless OpenCV instead:
+
+```bash
+pip install -e ".[headless,gestures]"
+```
+
+Add microphone speech recognition only when needed. It uses SpeechRecognition and PyAudio; speech recognition itself sends audio to Google's recognition service and therefore requires network access:
+
+```bash
+pip install -e ".[headless,gestures,microphone]"
+```
+
+If using `TTS_BACKEND=pyttsx3`, also install `tts-pyttsx3`. Piper is an external executable and model, so it does not add a Python package extra. Home Assistant and website lookup use the Python standard library.
+
+Choose exactly one of `desktop` or `headless`; both provide the `cv2` module. On Jetson, the selected OpenCV build must support GStreamer for the GStreamer camera backend. Camera drivers, GStreamer plugins, audio utilities, and PortAudio are system-level dependencies and are installed separately from Python packages.
+
+For `headless`, set `DISPLAY_MODE=never` so the app does not open an OpenCV window.
 
 ### 4. Required Model Dependencies
 
-This project uses existing pretrained models. For Jetson deployment you should provide:
+These assets are needed only when using the corresponding feature. For MediaPipe Tasks recognition, install the `gestures` extra and provide a gesture model. For Piper speech output, provide a Piper executable and voice model:
 
 1. MediaPipe Tasks Gesture Recognizer model (.task file)
 2. Piper TTS voice model (.onnx and matching .json config)
@@ -155,7 +172,7 @@ HA_CALENDAR_ENTITY_ID=calendar.your_google_calendar
 HA_TODO_ENTITY_ID=todo.your_task_list
 ```
 
-If a model is missing or fails to load, the app is designed to fall back to safer defaults where possible.
+If a gesture model is missing, the recognizer falls back to the rule-based MediaPipe backend when MediaPipe is installed. Without the `gestures` extra, gesture recognition is unavailable. TTS is disabled if no configured backend can be used.
 
 ### 5. Copy Environment Template
 

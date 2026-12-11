@@ -7,15 +7,22 @@ name = "jarvis-gesture"
 version = "0.1.0"
 description = "Jarvis-style gesture assistant MVP for Jetson"
 requires-python = ">=3.10"
-dependencies = [
+dependencies = []
+
+[project.optional-dependencies]
+desktop = [
   "opencv-python>=4.9.0",
-  "mediapipe>=0.10.14",
   "numpy>=1.26.0",
-  "pyttsx3>=2.98",
-  "SpeechRecognition>=3.10.4",
-  "pyaudio>=0.2.14",
   "python-dotenv>=1.0.1",
 ]
+headless = [
+  "opencv-python-headless>=4.9.0",
+  "numpy>=1.26.0",
+  "python-dotenv>=1.0.1",
+]
+gestures = ["mediapipe>=0.10.14"]
+microphone = ["SpeechRecognition>=3.10.4", "pyaudio>=0.2.14"]
+tts-pyttsx3 = ["pyttsx3>=2.98"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
